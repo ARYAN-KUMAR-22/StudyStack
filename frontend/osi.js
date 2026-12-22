@@ -18,6 +18,7 @@ const routeSteps=[
  ['Server receives the data','The server removes the frame, processes the IP packet and passes the TCP bytes to the listening application.','Frame removed','63',394]
 ]
 function addOsiVisuals(item,article){
+ addNetworkLab(item,article)
  if(item?.lesson!==OSI_ID)return
  const figures=[
  ['The seven layers','layers'],
@@ -105,3 +106,270 @@ class OSIFigure extends HTMLElement{
  disconnectedCallback(){this.stop()}
 }
 customElements.define('osi-figure',OSIFigure)
+
+// Branch labels are fixed course data. Explanations are read as text from the lesson.
+const networkLabs = {
+ "56fd7ace-d872-4257-8aba-b215ee26c017": [
+  "Browser",
+  "Response received?",
+  "Read status",
+  "Trace path"
+ ],
+ "f7d7eb7f-e960-4fe9-99ec-91df3fbc7236": [
+  "8 MB clip",
+  "Fast enough?",
+  "Stream now",
+  "Build buffer"
+ ],
+ "a69da2cc-2817-405c-8ed3-5ee5a43d1b29": [
+  "Frame from A",
+  "B in table?",
+  "One port",
+  "Flood VLAN"
+ ],
+ "34d1fc7f-a7a1-40a1-85d2-5355d85a3250": [
+  "IP packet",
+  "Specific route?",
+  "Use /28",
+  "Use default"
+ ],
+ "39b50742-01d8-4eea-a493-4eba4ab8d107": [
+  "TCP bytes",
+  "Gap filled?",
+  "Advance ACK",
+  "Hold ACK"
+ ],
+ "82fc7a2d-cbd6-4dff-8e29-ba39da7465b5": [
+  "Page 6",
+  "Save confirmed?",
+  "Next page",
+  "Check state"
+ ],
+ "0fca3a0c-abfd-4f33-86f6-7d15679ec085": [
+  "UTF-8 bytes",
+  "Complete unit?",
+  "Show symbol",
+  "Wait for bytes"
+ ],
+ "1c3df2a9-9bde-4e3b-8e43-ac3d0cce4c91": [
+  "Saved page",
+  "Same ETag?",
+  "Reuse body",
+  "Replace body"
+ ],
+ "8fdb8984-9fd1-4df3-b234-3b45a0f676fc": [
+  "Lab request",
+  "Fits a /27?",
+  "Reserve 32",
+  "Reserve 64"
+ ],
+ "cc67dbad-9de4-4050-ae71-c5ff6a836a18": [
+  "1480 B packet",
+  "Fits tunnel?",
+  "Forward intact",
+  "Report limit"
+ ],
+ "4b900574-111b-4b52-b4e0-6e5f858228d5": [
+  "Audio packet",
+  "Before deadline?",
+  "Play sample",
+  "Conceal gap"
+ ],
+ "46146dee-aaf7-4525-a53d-fc19f63f2a3e": [
+  "Lease timer",
+  "Server replies?",
+  "Renew lease",
+  "Rebind later"
+ ],
+ "de95dd56-7ab4-423e-bfef-57cfc5b9795a": [
+  "TCP reply",
+  "Mapping exists?",
+  "Deliver inside",
+  "No translation"
+ ],
+ "f05b6237-6b6f-4117-aab3-5752cf2febd2": [
+  "Frame 4 lost",
+  "Buffer later frames?",
+  "Repeat 4",
+  "Repeat 4–7"
+ ],
+ "f1df7420-449d-49ff-acac-b81b88abd90c": [
+  "Download",
+  "Correct bytes?",
+  "Inspect viewer",
+  "Check transfer"
+ ],
+ "d818a37e-3a12-4712-b9e1-c318550c7cd1": [
+  "Captured frame",
+  "Remote subnet?",
+  "Gateway MAC",
+  "Peer MAC"
+ ],
+ "9119a0a1-d4e3-4e59-8152-b80970f67115": [
+  "Sensor data",
+  "Every byte needed?",
+  "TCP stream",
+  "UDP updates"
+ ],
+ "e757dfd2-d944-4577-ad56-ed3721cf2e72": [
+  "Link symptom",
+  "Frames visible?",
+  "Inspect frames",
+  "Inspect signal"
+ ],
+ "e884027a-af20-4163-a2a9-2250471048dc": [
+  "Next request",
+  "Connection ready?",
+  "Reuse stream path",
+  "Open connection"
+ ],
+ "c189fcde-35e4-4133-9b9e-b03d5b9e6f46": [
+  "IPv4 header",
+  "Protocol is 17?",
+  "Parse UDP",
+  "Check protocol"
+ ],
+ "2a06d4c2-7bda-4692-bf06-efad0ba14f17": [
+  "Quiz retry",
+  "Already stored?",
+  "Return receipt",
+  "Commit once"
+ ],
+ "c1ed0843-9d9b-433e-b754-af200fcd2600": [
+  "Zero groups",
+  "Longest tie?",
+  "First run",
+  "Longest run"
+ ],
+ "1bff6442-ef0a-459d-a7e4-f507840836a5": [
+  "FIN received",
+  "More to send?",
+  "Send reply",
+  "Close locally"
+ ],
+ "dda1aa8c-2220-4005-9f2b-c18133c25963": [
+  "Name query",
+  "Record fresh?",
+  "Use cache",
+  "Ask resolver"
+ ],
+ "4257aaaf-f0cc-4ad7-afa1-e567bb75fa0b": [
+  "Probe packet",
+  "TTL exhausted?",
+  "Time Exceeded",
+  "Forward probe"
+ ],
+ "cc0a17cb-7101-48dc-b96b-caf4d9defad9": [
+  "ACK stream",
+  "Loss by timeout?",
+  "Restart slowly",
+  "Grow window"
+ ],
+ "0b42fa67-64c4-4bb9-83b5-d35b844961bd": [
+  "Two prefixes",
+  "Aligned pair?",
+  "Advertise /23",
+  "Keep separate"
+ ]
+}
+function addNetworkLab(item,article){
+ const labels=networkLabs[item?.lesson]
+ if(!Array.isArray(labels)) return
+ const header=[...article.querySelectorAll('h3')].find(h=>h.textContent.startsWith('Decision lab'))
+ if(!header)return
+ const nodes=[]
+ for(let el=header.nextElementSibling;el && el.tagName!=='H3';el=el.nextElementSibling){
+   if(el.textContent.trim())nodes.push(el.textContent.trim())
+ }
+ const lab=document.createElement('network-lab')
+ lab.labels=labels
+ lab.notes=nodes
+ header.after(lab)
+}
+class NetworkLab extends HTMLElement{
+ connectedCallback(){
+  if(!this.labels)return
+  const [start,question,yes,no]=this.labels
+  const root=this.shadowRoot||this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+  :host{display:block;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:14px 0 20px;overflow:hidden;color:var(--ink);font:15px/1.5 system-ui}
+  .top,nav{display:flex;gap:6px;align-items:center;padding:12px;flex-wrap:wrap}
+  .top{justify-content:space-between;font-size:12px;color:var(--green);font-weight:700;letter-spacing:1px}
+  svg{display:block;width:100%;max-width:510px;margin:auto}
+  .plot{background:radial-gradient(var(--line) .9px,transparent 1px) center/14px 14px;border-block:1px solid var(--line)}
+  text{font-size:13px;fill:var(--ink);text-anchor:middle;font-weight:600}
+  .node{fill:var(--paper);stroke:var(--line);stroke-width:1.6}
+  .hot .node{fill:var(--soft);stroke:var(--green)}
+  .edge{fill:none;stroke:var(--line);stroke-width:2.6;stroke-linejoin:round}
+  .on{stroke:var(--green);stroke-dasharray:6 4}
+  button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px system-ui;cursor:pointer;border-radius:10px;padding:9px 12px;min-height:38px}
+  button[aria-pressed=true],.play{background:var(--green);color:var(--paper)}
+  button:disabled{opacity:.45;cursor:default}
+  button:focus-visible{outline:3px solid #c58b29}
+  output{display:block;margin:0 14px 16px;font-size:14px;line-height:1.6}
+  .play{margin-left:auto}
+  .running .on{animation:flow 1s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-20}}
+  @media(prefers-reduced-motion:reduce){.running .on{animation:none}}
+  </style>
+  <div class="top"><span>DECISION LAB</span><span class="count"></span></div>
+  <div class="plot"><svg viewBox="0 0 360 252" role="img" aria-label="Decision flowchart">
+    <path class="edge" d="M180 46V74"/>
+    <path class="edge" d="M78 114H56V195"/>
+    <path class="edge" d="M282 114H304V195"/>
+    <g><rect class="node" x="90" y="10" width="180" height="36" rx="18"/><text x="180" y="33"></text></g>
+    <g><path class="node" d="M180 74 288 114 180 154 72 114Z"/><text x="180" y="119"></text></g>
+    <g><rect class="node" x="5" y="195" width="169" height="45" rx="10"/><text x="89" y="222"></text></g>
+    <g><rect class="node" x="186" y="195" width="169" height="45" rx="10"/><text x="270" y="222"></text></g>
+    <text x="86" y="174">Yes</text><text x="276" y="174">No</text>
+    <path fill="var(--green)" d="M175 65h10l-5 8zM51 186h10l-5 8zM299 186h10l-5 8z"/>
+    <g class="packet"><circle r="13" fill="#f6b947" stroke="#a76010"/><path d="M-7 -5H7V5H-7ZM-7 -5L0 1 7 -5" stroke="#422c0e" stroke-width="1.6" fill="none"/></g>
+  </svg></div>
+  <nav aria-label="Flowchart controls"><button>Yes</button><button>No</button><button>Back</button><button>Next</button><button class="play">Play</button></nav>
+  <output aria-live="polite"></output>`
+  const all=s=>[...root.querySelectorAll(s)]
+  const [y,n,back,next,play]=all('button')
+  const packet=root.querySelector('.packet')
+  all('g text').forEach((t,i)=>{t.textContent=this.labels[i];if(t.textContent.length>18){t.setAttribute('textLength',145);t.setAttribute('lengthAdjust','spacingAndGlyphs')}})
+  root.querySelector('svg').setAttribute('aria-label',start+'. '+question+' Yes, '+yes+'. No, '+no)
+  let branch=0,step=0
+  const paint=()=>{
+   root.querySelector('.count').textContent='STEP '+(step+1)+' / 3'
+   y.setAttribute('aria-pressed',branch===0)
+   n.setAttribute('aria-pressed',branch===1)
+   back.disabled=step===0
+   next.disabled=step===2
+   play.textContent=this.timer?'Pause':step===2?'Replay':'Play'
+   root.querySelector('.plot').classList.toggle('running',!!this.timer)
+   all('.edge').forEach((el,i)=>el.classList.toggle('on',i===0||i===branch+1))
+   all('svg g:not(.packet)').forEach((g,i)=>g.classList.toggle('hot',i===(step===2?2+branch:step)))
+   const xy=[[180,47],[180,74],branch?[304,195]:[56,195]][step]
+   const dest='translate('+xy[0]+'px,'+xy[1]+'px)'
+   packet.getAnimations().forEach(a=>a.cancel())
+   const old=packet.style.transform
+   packet.style.transform=dest
+   if(old&&old!==dest&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const via=branch?[304,114]:[56,114]
+     const path=[old,dest]
+     if(step===2)path.splice(1,0,'translate(180px,114px)','translate('+via[0]+'px,114px)')
+     packet.animate(path.map(transform=>({transform})),{duration:700,easing:'ease-in-out'})
+   }
+   root.querySelector('output').textContent=step===1?question+' Choose Yes or No, then select Next.':this.notes[step===0?0:2+branch]||this.labels[step===0?0:2+branch]
+  }
+  const move=i=>{this.stop();step=i;paint()}
+  y.onclick=()=>{branch=0;move(1)}
+  n.onclick=()=>{branch=1;move(1)}
+  back.onclick=()=>move(step-1)
+  next.onclick=()=>move(step+1)
+  play.onclick=()=>{
+   if(this.timer)return move(step)
+   if(step===2)step=0
+   this.timer=setInterval(()=>{if(document.hidden)return;if(++step===2)this.stop();paint()},4200)
+   paint()
+  }
+  paint()
+ }
+ stop(){clearInterval(this.timer);this.timer=null}
+ disconnectedCallback(){this.stop()}
+}
+customElements.define('network-lab',NetworkLab)
