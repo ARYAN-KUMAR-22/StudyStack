@@ -109,6 +109,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "ed47e091-5eb6-4c31-b2cf-b7ccf9f0130d": [
+  "Whiteboard update",
+  "Each change needed?",
+  "Reliable stream",
+  "Fresh snapshot"
+ ],
+ "9137b58c-8a27-4e24-9165-1b7aa6400075": [
+  "Length says 6",
+  "Six bytes ready?",
+  "Emit record",
+  "Keep buffering"
+ ],
+ "b09a5980-bc7a-4990-ba86-9720bff96f85": [
+  "100 transport bytes",
+  "UDP datagram?",
+  "Subtract 8",
+  "Read TCP offset"
+ ],
+ "2c46dd74-90d0-4812-9763-7f1bec549322": [
+  "Reply to port 51001",
+  "Transport is TCP?",
+  "Compare endpoints",
+  "Use UDP socket"
+ ],
+ "85a07dc0-9402-49fd-b2c8-052fb626e792": [
+  "Update 2 arrives",
+  "Depends on history?",
+  "Restore order",
+  "Keep update 3"
+ ],
+ "88388f02-e29f-462c-a9f9-8ca08d46646a": [
+  "Five requests",
+  "Reuse TCP?",
+  "435 ms",
+  "675 ms"
+ ],
+ "b3d03848-839a-43b1-90e8-215593de4224": [
+  "160 audio bytes",
+  "IPv4 plus UDP?",
+  "188 IP bytes",
+  "Check headers"
+ ],
+ "098b8540-a6cc-4d16-8748-1dc2f9a6baf9": [
+  "Outstanding data",
+  "rwnd below cwnd?",
+  "Receiver limit",
+  "Path limit"
+ ],
+ "6308b1f9-29bb-4525-933e-5dde3b5954bf": [
+  "UDP underneath",
+  "QUIC streams?",
+  "Stream recovery",
+  "Check upper layer"
+ ],
+ "45fb2a33-09ed-4585-b7eb-95935d7fb1fb": [
+  "Note uploaded",
+  "Receipt received?",
+  "Inspect receipt",
+  "Check save state"
+ ],
  "c1d09d90-5db9-4248-b990-65050c09b4eb": [
   "New lease",
   "Default route set?",
