@@ -109,6 +109,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "c1d09d90-5db9-4248-b990-65050c09b4eb": [
+  "New lease",
+  "Default route set?",
+  "Remote path",
+  "Local only"
+ ],
+ "7526c2ae-8a4b-4ff0-aa5f-12bb94354c7f": [
+  "Client request",
+  "Server B named?",
+  "B handles request",
+  "Check server ID"
+ ],
+ "05c4d86e-fc2f-4978-a865-8645eedbbcd0": [
+  "Option 6",
+  "Length is 8?",
+  "Two addresses",
+  "Check length"
+ ],
+ "8733a9c6-2a0d-4de1-843f-a209a6e63c80": [
+  "Original lease",
+  "Renewed at 11:30?",
+  "Still bound",
+  "Rebinding"
+ ],
+ "66031efd-0103-441b-a91b-30ca329bba88": [
+  "Address rejected",
+  "Server sent it?",
+  "DHCPNAK",
+  "DHCPDECLINE"
+ ],
+ "f68073ea-ba69-44d2-af16-d670acb32b45": [
+  "VLAN 30 fails",
+  "VLAN 20 works?",
+  "Check VLAN 30",
+  "Check shared path"
+ ],
+ "43e216c6-c320-4ebd-adf4-2c3f413a7b5a": [
+  "12 arrivals",
+  "4 leases freed?",
+  "Exactly enough",
+  "Short by four"
+ ],
+ "e6f040ef-2e54-44c5-b35c-bc27a269b74d": [
+  "Global address",
+  "Default router known?",
+  "Check onward path",
+  "Inspect RAs"
+ ],
+ "7f78ff1f-8e5d-4346-94eb-1244237c4c33": [
+  "No client offer",
+  "Server saw request?",
+  "Check server reply",
+  "Trace delivery"
+ ],
+ "e5d2478c-6ec9-4338-8b15-5fcda6426473": [
+  "240 active clients",
+  "Lease is 8 hours?",
+  "60 per hour",
+  "120 per hour"
+ ],
  "08ce0276-fe84-4a63-a74c-8bae461aad5b": [
   "Second URL",
   "Same host name?",
