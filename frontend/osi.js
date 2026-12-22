@@ -109,6 +109,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "08ce0276-fe84-4a63-a74c-8bae461aad5b": [
+  "Second URL",
+  "Same host name?",
+  "Reuse name data",
+  "Resolve new name"
+ ],
+ "70766616-4abb-44d3-8639-e6ed438d00a5": [
+  "Name below cs",
+  "Child delegated?",
+  "Ask child servers",
+  "Stay in parent"
+ ],
+ "4787552f-c110-4495-a1c0-ebb6932d6bf5": [
+  "New owner name",
+  "Other data needed?",
+  "Use direct records",
+  "Alias possible"
+ ],
+ "447f4d72-a245-4cb5-ae1d-a7dde26734f7": [
+  "New A query",
+  "Child NS cached?",
+  "Ask child directly",
+  "Follow referrals"
+ ],
+ "c207b127-da6f-43e4-872b-fef2892c00b9": [
+  "No AAAA answer",
+  "Name exists?",
+  "NODATA",
+  "NXDOMAIN"
+ ],
+ "b136950a-72a9-488a-8db5-f02b03759ac3": [
+  "Same DNS name",
+  "Request IPv6?",
+  "Type AAAA",
+  "Type A"
+ ],
+ "db8b4a37-fffc-481c-9af9-5d2d8bd6d5a1": [
+  "UDP response",
+  "TC set?",
+  "Retry over TCP",
+  "Inspect response"
+ ],
+ "195dad56-b5b6-436b-8d39-9389c31e3db3": [
+  "SRV targets",
+  "Priority 10 usable?",
+  "Choose a or b",
+  "Consider c"
+ ],
+ "5e89cf38-06c7-4df9-8b1f-c2a4d67303ed": [
+  "Alias returned",
+  "Target resolved?",
+  "Check application",
+  "Check target"
+ ],
+ "286acdfb-5ed7-456f-986d-a0bbd54ed824": [
+  "Old answer",
+  "TTL still valid?",
+  "Wait for expiry",
+  "Check source"
+ ],
  "74e6be38-9690-405a-a81b-ba54bf1f8eac": [
   "First octet",
   "Lowest bit set?",
