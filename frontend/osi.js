@@ -18,6 +18,7 @@ const routeSteps=[
  ['Server receives the data','The server removes the frame, processes the IP packet and passes the TCP bytes to the listening application.','Frame removed','63',394]
 ]
 function addOsiVisuals(item,article){
+ if(item?.lesson==='72ad48b4-6421-4d56-99d9-16813c20b9ca')article.querySelector('h3')?.after(document.createElement('tcp-exchange'))
  addNetworkLab(item,article)
  if(item?.lesson!==OSI_ID)return
  const figures=[
@@ -109,6 +110,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "72ad48b4-6421-4d56-99d9-16813c20b9ca": [
+  "SYN-ACK received",
+  "Final ACK arrived?",
+  "Both established",
+  "Server waiting"
+ ],
+ "a356e9fe-e591-47ab-b49b-3758349e54fd": [
+  "Two segments",
+  "Both SYNs covered?",
+  "Check ACK values",
+  "Need confirmation"
+ ],
+ "e226026a-bbb8-4b3c-b0ba-6751dcdcbd81": [
+  "Observation time",
+  "ACK at server?",
+  "Established",
+  "SYN-RECEIVED"
+ ],
+ "65a35d5c-640e-4ccc-b02a-636b5357ed12": [
+  "Client SEQ 4201",
+  "120 data bytes?",
+  "Next SEQ 4321",
+  "Next SEQ 4201"
+ ],
+ "4cdfdd6e-7b1b-446d-9dfe-ec1af1a4fccd": [
+  "Window 12000",
+  "SYN flag present?",
+  "Use 12000",
+  "Apply scale"
+ ],
+ "dd262ae9-f937-4c4c-8afa-822e805e7b75": [
+  "Final ACK lost",
+  "Data sent soon?",
+  "Data can confirm",
+  "Server may retry"
+ ],
+ "e057986d-7e75-4407-818c-2c0e856c2d01": [
+  "Elapsed time",
+  "Client ready?",
+  "70 ms",
+  "95 ms at server"
+ ],
+ "b3a68247-04a1-45b5-af0a-b09f3bdf9af3": [
+  "Browser error",
+  "HTTP status seen?",
+  "Inspect resource",
+  "Check earlier steps"
+ ],
+ "5266dce6-1cca-4bd3-9351-4a5e6c0575ed": [
+  "Client finished",
+  "Server has data?",
+  "Send response",
+  "Send FIN too"
+ ],
+ "dab7e3a2-4c92-4f24-90d1-24638d88ac2f": [
+  "ACK field 801",
+  "Server ISN 800?",
+  "Matches SYN",
+  "Recheck trace"
+ ],
  "ed47e091-5eb6-4c31-b2cf-b7ccf9f0130d": [
   "Whiteboard update",
   "Each change needed?",
@@ -733,3 +794,77 @@ class NetworkLab extends HTMLElement{
  disconnectedCallback(){this.stop()}
 }
 customElements.define('network-lab',NetworkLab)
+
+class TCPExchange extends HTMLElement {
+ connectedCallback(){
+  this.stop()
+  const root=this.shadowRoot||this.attachShadow({mode:'open'})
+  const steps=[
+   ['CLOSED','LISTEN','The client starts at 1000. The server starts at 7000. Press Play or Next to follow the exchange.'],
+   ['SYN-SENT','LISTEN','The client sends SYN. Its next sequence number is 1001. The server has yet to receive the request.'],
+   ['SYN-SENT','SYN-RECEIVED','The server acknowledges 1001 and sends its own SYN at sequence 7000.'],
+   ['ESTABLISHED','SYN-RECEIVED','The client receives SYN-ACK and sends ACK 7001. The final confirmation is travelling to the server.'],
+   ['ESTABLISHED','ESTABLISHED','The server accepts the ACK. The next data bytes start at 1001 for the client and 7001 for the server.']
+  ]
+  const messages=[['SYN','SEQ 1000'],['SYN-ACK','SEQ 7000 · ACK 1001'],['ACK','SEQ 1001 · ACK 7001']]
+  root.innerHTML=`<style>
+  :host{display:block;margin:16px 0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;font:14px/1.55 system-ui}
+  header,nav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;gap:6px;flex-wrap:wrap}
+  header{font-size:12px;letter-spacing:1px;font-weight:700;color:var(--green)}
+  svg{display:block;width:100%;max-width:520px;margin:auto;font-weight:600;fill:var(--ink);text-anchor:middle}
+  .msg{opacity:.34}.past,.now{opacity:1}.now{fill:var(--green)}
+  .now rect{stroke:var(--green)}.now circle{display:block}.msg:not(.now) circle{display:none}
+  output{display:block;padding:12px 16px;min-height:4.7em;background:var(--soft)}
+  button{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:600 14px system-ui;padding:9px 13px;cursor:pointer}
+  button:last-child{background:var(--green);color:var(--paper);margin-left:auto}button:disabled{opacity:.4;cursor:default}
+  </style>
+  <header>TCP CONNECTION <span></span></header>
+  <svg viewBox="0 0 360 302" role="img" aria-label="Client sends SYN, server returns SYN-ACK, client confirms with ACK. Time runs downwards.">
+  <path d="M43 54V289M317 54V289" stroke="var(--dim)" stroke-dasharray="3 5"/>
+  <text x="80" y="18">Client · 51000</text><text x="280" y="18">Server · 443</text>
+  <g font-size="11" fill="var(--green)"><text class="client" x="80" y="40"></text><text class="server" x="280" y="40"></text></g>
+  ${messages.map(([flag,seq],i)=>`<g class="msg" transform="translate(0 ${54+80*i})">
+   <rect x="80" y="0" width="200" height="44" rx="10" fill="var(--soft)"/>
+   <text x="180" y="17">${flag}</text><text x="180" y="34" font-size="12">${seq}</text>
+   <g transform="${i===1?'translate(360 0) scale(-1 1)':'translate(0 0)'}">
+    <path d="M43 58H312" stroke="var(--green)" stroke-width="2.5"/><path d="M317 58l-12 -7v14Z" fill="var(--green)"/>
+    <circle cx="180" cy="58" r="7" fill="#ffbd48" stroke="#915600"/>
+   </g></g>`).join('')}
+  </svg>
+  <output aria-live="polite"></output>
+  <nav aria-label="Connection playback"><button>Back</button><button>Next</button><button>Play</button></nav>`
+  let i=0
+  const [back,next,play]=root.querySelectorAll('button')
+  const draw=()=>{
+   const [a,b,detail]=steps[i]
+   root.querySelector('span').textContent=i+' / 4'
+   root.querySelector('.client').textContent=a
+   root.querySelector('.server').textContent=b
+   root.querySelector('output').textContent=detail
+   back.disabled=i===0
+   next.disabled=i===4
+   play.textContent=this.timer?'Pause':i===4?'Replay':'Play'
+   root.querySelectorAll('.msg').forEach((g,n)=>{
+    g.classList.toggle('now',n+1===i)
+    g.classList.toggle('past',n+1<i)
+    const dot=g.querySelector('circle')
+    dot.getAnimations().forEach(a=>a.cancel())
+    if(i===n+1&&this.timer&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+     dot.animate([{transform:'translateX(-137px)'},{transform:'translateX(130px)'}],{duration:3100,fill:'forwards'})
+   })
+  }
+  const move=n=>{this.stop();i=n;draw()}
+  back.onclick=()=>move(i-1)
+  next.onclick=()=>move(i+1)
+  play.onclick=()=>{
+   if(this.timer)return move(i)
+   if(i===4||i===0)i=1
+   this.timer=setInterval(()=>{if(document.hidden)return;if(++i===4)this.stop();draw()},3200)
+   draw()
+  }
+  draw()
+ }
+ stop(){clearInterval(this.timer);this.timer=null}
+ disconnectedCallback(){this.stop()}
+}
+customElements.define('tcp-exchange',TCPExchange)
