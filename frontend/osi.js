@@ -19,6 +19,7 @@ const routeSteps=[
 ]
 function addOsiVisuals(item,article){
  if(item?.lesson==='72ad48b4-6421-4d56-99d9-16813c20b9ca')article.querySelector('h3')?.after(document.createElement('tcp-exchange'))
+ if(item?.lesson==='53df1075-7fdd-43a8-a076-9a754d8eb3e2')article.querySelector('h3')?.after(document.createElement('socket-map'))
  addNetworkLab(item,article)
  if(item?.lesson!==OSI_ID)return
  const figures=[
@@ -110,6 +111,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "53df1075-7fdd-43a8-a076-9a754d8eb3e2": [
+  "Student A",
+  "Same remote pair?",
+  "New local port",
+  "Port may repeat"
+ ],
+ "4c868241-2589-456e-80c3-53b4daf90d9b": [
+  "Port number",
+  "At least 49152?",
+  "Dynamic range",
+  "Check lower range"
+ ],
+ "30d37d56-c7df-4fc4-9540-afa154be7b65": [
+  "Web traffic",
+  "TCP transport?",
+  "Check HTTP version",
+  "Consider QUIC"
+ ],
+ "291ad37d-a8d1-48f0-b2f5-a79424d2b429": [
+  "Student A leaves",
+  "Keep service open?",
+  "Close socket A",
+  "Stop accepting"
+ ],
+ "d8834c77-b010-4e10-8093-1075854e18f7": [
+  "Pending votes",
+  "Different peers?",
+  "Save both tuples",
+  "Use question IDs"
+ ],
+ "51be68fe-a235-49fa-9aa0-11000512b0f3": [
+  "Port 8000",
+  "Same family?",
+  "Check listener",
+  "Match address"
+ ],
+ "80bea89e-5850-482c-afcc-dc29e69255c3": [
+  "Read until EOF",
+  "Client half-closed?",
+  "Finish reading",
+  "Wait for input"
+ ],
+ "f94af88d-01c3-4976-8eb7-637d2d41461c": [
+  "1000 bytes queued",
+  "All accepted?",
+  "Advance record",
+  "Keep suffix"
+ ],
+ "3242d072-c0b9-48be-a978-3749fa21866e": [
+  "No reply",
+  "Connect succeeded?",
+  "Inspect framing",
+  "Inspect endpoint"
+ ],
+ "f225d69d-43b4-46cc-9e4c-31181b609c3d": [
+  "Three TCP clients",
+  "Include clients?",
+  "Seven sockets",
+  "Four sockets"
+ ],
  "72ad48b4-6421-4d56-99d9-16813c20b9ca": [
   "SYN-ACK received",
   "Final ACK arrived?",
@@ -868,3 +929,62 @@ class TCPExchange extends HTMLElement {
  disconnectedCallback(){this.stop()}
 }
 customElements.define('tcp-exchange',TCPExchange)
+
+class SocketMap extends HTMLElement {
+ connectedCallback(){
+  const root=this.shadowRoot||this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+  :host{display:block;background:var(--paper);border:1px solid var(--line);border-radius:18px;color:var(--ink);font:14px/1.5 system-ui;margin:16px 0;overflow:hidden}
+  nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px}
+  button{font:600 13px system-ui;background:var(--paper);color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  button[aria-pressed=true],.send{background:var(--green);color:var(--paper)}.send{margin-left:auto}
+  button:focus-visible{outline:3px solid #c58b29}
+  svg{width:100%;max-width:540px;margin:auto;display:block;fill:var(--ink);font-weight:600;text-anchor:middle}
+  .path{fill:none;stroke:var(--line);stroke-width:2}
+  rect{fill:var(--paper);stroke:var(--line)}
+  .chosen rect{fill:var(--soft);stroke:var(--green)}
+  .chosen .path{stroke:var(--green);stroke-width:3}
+  .small{font-size:11px;font-weight:500}
+  output{display:block;padding:14px;background:var(--soft)}
+  </style>
+  <nav aria-label="Select a TCP connection"><button>Student A</button><button>Student B</button><button class="send">Send reply</button></nav>
+  <svg viewBox="0 0 380 242" role="img" aria-label="Two clients using local port 51000 connect to separate accepted sockets sharing server port 443">
+  <text x="79" y="24">Clients</text><text x="301" y="24">TCP server</text>
+  <text class="small" x="79" y="42">Different IP addresses</text><text class="small" x="301" y="42">203.0.113.8:443</text>
+  ${['A','B'].map((s,i)=>`<g class="lane" transform="translate(0 ${58+90*i})">
+   <rect x="7" width="144" height="70" rx="12"/>
+   <text x="79" y="27">Student ${s}</text><text x="79" y="49" class="small">192.0.2.${10+i}:51000</text>
+   <path class="path" d="M151 35H229"/>
+   <rect x="229" width="144" height="70" rx="12"/>
+   <text x="301" y="27">Socket ${s}</text><text x="301" y="49" class="small">Peer 192.0.2.${10+i}</text>
+   <circle cx="190" cy="35" r="8" stroke="#835115" fill="#ffc454"/>
+   </g>`).join('')}
+  </svg><output aria-live="polite"></output>`
+  let active=0,reply=false
+  const [a,b,send]=root.querySelectorAll('button')
+  const draw=()=>{
+   const name=active?'B':'A',ip='192.0.2.'+(10+active)
+   a.setAttribute('aria-pressed',active===0)
+   b.setAttribute('aria-pressed',active===1)
+   send.textContent=reply?'Send request':'Send reply'
+   root.querySelector('output').textContent=reply?
+    'Reply from 203.0.113.8:443 to '+ip+':51000. Socket '+name+' already knows its peer.':
+    'Request from '+ip+':51000 to 203.0.113.8:443. The client IP distinguishes this connection from the other one.'
+   root.querySelectorAll('.lane').forEach((lane,i)=>{
+    lane.classList.toggle('chosen',i===active)
+    const dot=lane.querySelector('circle')
+    dot.getAnimations().forEach(animation=>animation.cancel())
+    dot.style.display=i===active?'':'none'
+    const end=reply?-30:30
+    dot.style.transform='translateX('+end+'px)'
+    if(i===active&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+     dot.animate([{transform:'translateX('+(-end)+'px)'},{transform:dot.style.transform}],{duration:1050,easing:'ease-in-out'})
+   })
+  }
+  a.onclick=()=>{active=0;reply=false;draw()}
+  b.onclick=()=>{active=1;reply=false;draw()}
+  send.onclick=()=>{reply=!reply;draw()}
+  draw()
+ }
+}
+customElements.define('socket-map',SocketMap)
