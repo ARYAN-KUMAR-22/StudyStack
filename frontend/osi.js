@@ -109,6 +109,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "eab03f83-5034-4486-b406-cd42397a598c": [
+  "IPv4 input",
+  "Four valid octets?",
+  "Read prefix",
+  "Fix notation"
+ ],
+ "54d8d425-12fa-4e8d-9aac-4ead76ba07b0": [
+  "172.x address",
+  "Second octet 16–31?",
+  "Private range",
+  "Outside block"
+ ],
+ "088c2e93-dbc3-4aad-b72c-66773528f5c0": [
+  "Address problem",
+  "Prefix supplied?",
+  "Apply CIDR",
+  "Read wording"
+ ],
+ "7151167e-dd4a-4d84-9793-c9ca7b5131c4": [
+  "Candidate IP",
+  "All host bits equal?",
+  "Reserved end",
+  "Usable host"
+ ],
+ "24c3ad61-2589-4b4f-ace0-53a2c0742f7b": [
+  "Six labs",
+  "At most 126 each?",
+  "Keep /25",
+  "Replan block"
+ ],
+ "c9df8fb6-8049-4322-9a99-049fe597ffe1": [
+  "New /28",
+  "Start aligned?",
+  "Check overlap",
+  "Round down"
+ ],
+ "46877115-605d-4929-b874-df435215431d": [
+  "B at .90/26",
+  "A inside .64–127?",
+  "Direct reply",
+  "Needs route"
+ ],
+ "20c17813-4f42-4bd2-96f6-db9fddc65e94": [
+  "Fourth group",
+  "Starts with ab2?",
+  "Engineering",
+  "Other block"
+ ],
+ "2992f29a-703a-4d4b-b370-5aa956c1d4db": [
+  "Laptop demand",
+  "46 or fewer?",
+  "Pool fits",
+  "Need capacity"
+ ],
+ "7d9ce0ed-7ba5-4b95-9fa0-a4dfd2396862": [
+  "62 computers",
+  "Gateway counted?",
+  "Use /26",
+  "Use /25"
+ ],
  "56fd7ace-d872-4257-8aba-b215ee26c017": [
   "Browser",
   "Response received?",
