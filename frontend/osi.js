@@ -109,6 +109,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "74e6be38-9690-405a-a81b-ba54bf1f8eac": [
+  "First octet",
+  "Lowest bit set?",
+  "Group address",
+  "Individual"
+ ],
+ "1c1973a7-d63b-439a-8ca5-25b06d20a912": [
+  "Switch input",
+  "All FF destination?",
+  "Broadcast",
+  "Inspect address"
+ ],
+ "2e637c5d-b853-4f01-93f2-a0c0dbcdf6f5": [
+  "Next-hop IP",
+  "Usable cache hit?",
+  "Send frame",
+  "Resolve first"
+ ],
+ "c211d15f-557b-4c98-b298-6786d4842732": [
+  "Value 0x0800",
+  "Outer EtherType?",
+  "IPv4 payload",
+  "Check inner type"
+ ],
+ "8971aa36-6500-4d80-8310-a9ddca55deb6": [
+  "Destination IP",
+  "Directly on-link?",
+  "Resolve peer",
+  "Resolve gateway"
+ ],
+ "1ebc1aa0-6adf-4e8e-960b-7b79c27fbb3b": [
+  "B changes desks",
+  "Same adapter?",
+  "Update port",
+  "Check mapping"
+ ],
+ "c8ba9d73-8d02-4d9c-bf98-149140fc2744": [
+  "Empty cache row",
+  "Peer used recently?",
+  "Check route",
+  "May be normal"
+ ],
+ "ab83cb47-e480-4d93-ae42-0d22cfc900b7": [
+  "Target .50",
+  "Sender 0.0.0.0?",
+  "Probe pattern",
+  "Compare IPs"
+ ],
+ "e0af3244-a30c-4b52-9147-71a458bb4801": [
+  "Next-hop address",
+  "IPv6 address?",
+  "Use NDP",
+  "Use ARP"
+ ],
+ "1783ff4c-0394-4c4f-b32e-6c687c750006": [
+  "Two Ethernet links",
+  "Both caches ready?",
+  "Two frames",
+  "Add ARP traffic"
+ ],
  "78c9a03a-b0da-4854-a122-4a888de7aec8": [
   "10.73.192.0/19",
   "Aligned on 64?",
