@@ -109,6 +109,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "78c9a03a-b0da-4854-a122-4a888de7aec8": [
+  "10.73.192.0/19",
+  "Aligned on 64?",
+  "Keep start",
+  "Move earlier"
+ ],
+ "15e4ccfc-054a-452f-ba96-cfe73d5d6193": [
+  "Subnet label 12",
+  "Zero-based?",
+  "Multiply 12",
+  "Multiply 11"
+ ],
+ "bb227bf1-0edc-40db-bead-92490f9d6178": [
+  "LAN demand",
+  "Fits in /26?",
+  "Retain plan",
+  "Resize LANs"
+ ],
+ "9b829432-70ca-43b4-ae05-229de68f1090": [
+  "Training /25",
+  "Sibling free?",
+  "Expand in place",
+  "Plan migration"
+ ],
+ "f7a015c9-7bec-4eef-8054-5979c0545f1c": [
+  "Two /23s",
+  "Same /22 parent?",
+  "Merge to /22",
+  "Keep both"
+ ],
+ "2b3939cf-176b-4c2f-a0fb-6a0b7265690d": [
+  "Start at .80",
+  "End at least .95?",
+  "Use /28",
+  "Shrink block"
+ ],
+ "ea4a7f66-6be0-4373-b153-f9008eb802e4": [
+  "10.36.10.151",
+  "Host route present?",
+  "Special host",
+  "Check /25"
+ ],
+ "b3056746-2b3c-4fc3-8582-f4970697f986": [
+  ".96 through .159",
+  "One aligned /26?",
+  "Use as one",
+  "Split range"
+ ],
+ "1c06b918-3b4f-4521-931c-94ff0a25891f": [
+  "Campus IDs",
+  "Aligned pair?",
+  "Use /47",
+  "Keep two /48s"
+ ],
+ "c9680bbe-650f-4f42-aa5d-b8a250065f86": [
+  "Proposed /26",
+  "64 addresses?",
+  "Check alignment",
+  "Recount"
+ ],
  "eab03f83-5034-4486-b406-cd42397a598c": [
   "IPv4 input",
   "Four valid octets?",
