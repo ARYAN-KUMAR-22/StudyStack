@@ -4,7 +4,7 @@ import { handle } from './backend/api.mjs'
 
 const port=Number(process.env.PORT||4173)
 const origin='http://127.0.0.1:'+port
-const types={css:'text/css',js:'text/javascript',html:'text/html',svg:'image/svg+xml'}
+const types={css:'text/css',js:'text/javascript',html:'text/html',svg:'image/svg+xml',png:'image/png'}
 const server=createServer(async(req,res)=>{
   try {
     if(![origin,'http://localhost:'+port].includes('http://'+req.headers.host)){
@@ -29,7 +29,7 @@ const server=createServer(async(req,res)=>{
       res.writeHead(out.status);return res.end(await out.text())
     }
     const file=url.pathname==='/'?'index.html':url.pathname.slice(1)
-    if(!/^[a-z0-9-]+\.(css|js|html|svg)$/.test(file)){res.writeHead(404);return res.end()}
+    if(!/^[a-z0-9-]+\.(css|js|html|svg|png)$/.test(file)){res.writeHead(404);return res.end()}
     const content=await readFile(new URL('./frontend/'+file,import.meta.url))
     res.writeHead(200,{'Content-Type':types[file.split('.').pop()]+'; charset=utf-8','Cache-Control':'no-cache'})
     res.end(content)

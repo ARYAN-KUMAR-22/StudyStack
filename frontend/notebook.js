@@ -1,7 +1,7 @@
 function mark(i,b){items[i].star=!items[i].star;b.textContent=items[i].star?'Bookmarked ✓':'Bookmark';save()}
 const bar=i=>'<div class="flex wrap">'+btn(items[i].star?'Bookmarked ✓':'Bookmark','mark('+i+',this)')+(items[i].note?btn('Move to trash','toggleTrash('+i+')'):btn(items[i].done?'Completed ✓':'Mark complete','complete('+i+',this)'))+btn('Export .md','download('+i+')')+'</div>'
 function read(i=-1){let d=items[i],n=items.findIndex(x=>x.note&&!x.trashed&&x.parent===i)
-v.innerHTML='<div class="between wrap">'+btn('← '+names[current],'go(current)')+btn('Focus mode','focusMode(this)','outline')+'</div><br><div class=split><article class=reader>'+'<small>'+esc(d.tag||'My library')+'</small><h2>'+esc(d.title)+'</h2>'+bar(i)+markdown(d.body)+'</article><article class=edit></article></div>';editor(n,i);window.scrollTo(0,0)}
+v.innerHTML='<div class="between wrap">'+btn('← '+names[current],'go(current)')+btn('Focus mode','focusMode(this)','outline')+'</div><br><div class=split><article class=reader>'+'<small>'+esc(d.tag||'My library')+'</small><h2>'+esc(d.title)+'</h2>'+bar(i)+markdown(d.body)+'</article><article class=edit></article></div>';addOsiVisuals(d,$(".reader"));editor(n,i);window.scrollTo(0,0)}
 function focusMode(b){b.textContent=document.body.classList.toggle('focus')?'Exit focus':'Focus mode'}
 function edit(i=-1){current=2;nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id==='n2'));q.value='';v.innerHTML=head('My notes',btn('All notes','go(2)'))+'<article class=edit></article>';editor(i,items[i]?.parent)}
 function editor(i,parent){let d=items[i]||{note:true,parent,title:items[parent]?.title||(parent===-1?'Preview notes':''),body:'',tag:''},el=$('.edit')
