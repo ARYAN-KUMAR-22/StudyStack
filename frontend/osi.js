@@ -20,6 +20,7 @@ const routeSteps=[
 function addOsiVisuals(item,article){
  if(item?.lesson==='72ad48b4-6421-4d56-99d9-16813c20b9ca')article.querySelector('h3')?.after(document.createElement('tcp-exchange'))
  if(item?.lesson==='53df1075-7fdd-43a8-a076-9a754d8eb3e2')article.querySelector('h3')?.after(document.createElement('socket-map'))
+ if(item?.lesson==='e8f8013d-3372-4403-ada3-8f06b0d6131c')article.querySelector('h3')?.after(document.createElement('web-journey'))
  addNetworkLab(item,article)
  if(item?.lesson!==OSI_ID)return
  const figures=[
@@ -111,6 +112,66 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "e8f8013d-3372-4403-ada3-8f06b0d6131c": [
+  "Two lesson URLs",
+  "Same origin?",
+  "Share origin",
+  "Different origin"
+ ],
+ "f81c0d44-a2c3-40e1-a625-4af5a9be5e10": [
+  "JSON response",
+  "What was sent?",
+  "Content-Type",
+  "Accept"
+ ],
+ "43dca776-ee43-4d13-9b3b-48aa75894d95": [
+  "Repeat PATCH",
+  "Sets fixed value?",
+  "Same result",
+  "Check operation"
+ ],
+ "369f9468-56c2-4fb8-9d55-921ac8771ced": [
+  "POST completed",
+  "Show result page?",
+  "303 See Other",
+  "Consider 307"
+ ],
+ "4a2b4d48-4beb-4fc7-8e91-b94492ee8d52": [
+  "HTTPS works",
+  "HTTP 403 received?",
+  "Check permission",
+  "Inspect failure"
+ ],
+ "8dcaee4c-53c6-4640-8c9c-24ef8ce55be2": [
+  "Cookie present",
+  "Session valid?",
+  "Check access",
+  "Sign in again"
+ ],
+ "31994cbd-e46f-4c6b-807f-49123507d5d9": [
+  "Age 360 seconds",
+  "Validator matches?",
+  "Reuse with 304",
+  "Fetch with 200"
+ ],
+ "b46fad8f-fc7f-45d6-afc5-ccb1d94833f7": [
+  "Page resources",
+  "URLs known now?",
+  "Start together",
+  "Wait for discovery"
+ ],
+ "10f82b65-37a7-45a6-a023-21771dfacfa9": [
+  "Image missing",
+  "Image returned 200?",
+  "Check content",
+  "Read status"
+ ],
+ "a7538749-62cc-411a-bccf-ea0d7eeeddcf": [
+  "RTT 35 ms",
+  "Connection ready?",
+  "50 ms",
+  "120 ms"
+ ],
  "53df1075-7fdd-43a8-a076-9a754d8eb3e2": [
   "Student A",
   "Same remote pair?",
@@ -988,3 +1049,92 @@ class SocketMap extends HTMLElement {
  }
 }
 customElements.define('socket-map',SocketMap)
+
+class WebJourney extends HTMLElement {
+ connectedCallback(){
+  this.stop()
+  const root=this.shadowRoot||this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+  :host{display:block;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink);font:14px/1.55 system-ui;margin:16px 0}
+  nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px}
+  button{background:var(--paper);color:var(--ink);font:600 14px system-ui;cursor:pointer;border-radius:10px;border:1px solid var(--line);padding:9px 12px}
+  button[aria-pressed=true],.play{background:var(--green);color:var(--paper)}
+  button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid #c58b29}
+  span,.play{margin-left:auto}span{color:var(--green);font-weight:600}
+  svg{width:100%;max-width:510px;margin:auto;display:block;fill:var(--ink);font-weight:600;text-anchor:middle}
+  .wire{stroke:var(--dim);stroke-dasharray:4 5;stroke-width:2}
+  .secure .wire{stroke:var(--green);stroke-width:5;stroke-dasharray:none}
+  output{display:block;padding:14px;background:var(--soft);min-height:5em}
+  small{display:block;padding:0 14px 12px;color:var(--dim)}
+  </style>
+  <nav aria-label="Protocol"><button>HTTP</button><button>HTTPS</button><span></span></nav>
+  <svg viewBox="0 0 360 168" role="img" aria-label="Browser and server exchanging HTTP/1.1 messages">
+   <g fill="var(--soft)" stroke="var(--green)" stroke-width="1.6">
+    <rect x="9" y="30" width="74" height="65" rx="9"/><path d="M9 48H83M18 39h5m5 0h5m5 0h5M29 71l-7 6 7 6m33-12 7 6-7 6"/>
+    <rect x="277" y="30" width="74" height="65" rx="9"/><path d="M277 52h74m-74 21h74M288 41h22m-22 22h22m-22 21h22"/>
+    <circle cx="338" cy="41" r="3"/><circle cx="338" cy="63" r="3"/><circle cx="338" cy="84" r="3"/>
+   </g>
+   <text x="46" y="116">Browser</text><text class="port" x="314" y="116"></text>
+   <path class="wire" d="M83 63H277"/>
+   <text class="stage" x="180" y="28" font-size="13"></text>
+   <g class="packet"><rect x="166" y="52" width="28" height="22" rx="5" fill="#ffc454" stroke="#925816"/>
+    <path class="icon" stroke="#57320a" stroke-width="1.8" fill="none"/></g>
+   <text class="channel" x="180" y="95" font-size="11"></text>
+   <text class="url" x="180" y="151" font-size="13"></text>
+  </svg>
+  <output aria-live="polite"></output>
+  <nav aria-label="Journey controls"><button>Back</button><button>Next</button><button class="play">Play</button></nav>
+  <small>HTTP/1.1 · 40 ms round trip · 10 ms server work · DNS cached · Full TLS 1.3 setup for HTTPS. Playback is slowed for study.</small>`
+  const [http,https,back,next,play]=root.querySelectorAll('button')
+  const el=s=>root.querySelector(s)
+  let secure=true,i=0,steps
+  const draw=()=>{
+   const base=secure?80:40
+   steps=[
+    ['Start',0,'The browser already knows the address. Compare the same lesson with each scheme.',0],
+    ['TCP connected',40,'TCP has opened a connection to port '+(secure?'443. The browser must still complete TLS.':'80. The browser can now send the HTTP request.'),1],
+    ...(secure?[['TLS ready',80,'The browser checks the server identity and establishes a protected channel. This example uses a full TLS 1.3 handshake.',1]]:[]),
+    ['GET /lessons/11',base+20,'The request reaches the server. '+(secure?'The browser and server can read the path. TLS protects it on the link.':'The request crosses this link in cleartext.'),2],
+    ['200 OK',base+50,'After 10 ms of processing and 20 ms of return travel, the first response byte arrives. '+(secure?'TLS protects the response as well.':'The response is also cleartext.'),3]
+   ]
+   const [title,ms,note,way]=steps[i],protectedLink=secure&&i>=2
+   http.setAttribute('aria-pressed',!secure)
+   https.setAttribute('aria-pressed',secure)
+   back.disabled=i===0
+   next.disabled=i===steps.length-1
+   play.textContent=this.timer?'Pause':next.disabled?'Replay':'Play'
+   el('span').textContent=ms+' ms'
+   el('.port').textContent='Port '+(secure?443:80)
+   el('.url').textContent=(secure?'https':'http')+'://study.example/lessons/11'
+   el('.stage').textContent=title
+   el('svg').classList.toggle('secure',protectedLink)
+   el('.channel').textContent=protectedLink?'TLS protected':i?'No TLS yet':'No connection'
+   if(!secure&&i)el('.channel').textContent='Cleartext'
+   el('output').textContent=title+' · '+ms+' ms. '+note
+   el('.icon').setAttribute('d',protectedLink?'M174 62h12v7h-12Z M176 62v-2a4 4 0 0 1 8 0v2':'M171 58l9 7 9-7')
+   const p=el('.packet')
+   p.getAnimations().forEach(a=>a.cancel())
+   p.style.display=way?'':'none'
+   const path=(way===1?[-81,81,-81]:way===2?[-81,81]:[81,-81]).map(x=>({transform:'translateX('+x+'px)'}))
+   p.style.transform=path.at(-1).transform
+   if(way&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    p.animate(path,{duration:way===1?1600:900,easing:'ease-in-out'})
+  }
+  const move=n=>{this.stop();i=n;draw()}
+  http.onclick=()=>{secure=false;move(0)}
+  https.onclick=()=>{secure=true;move(0)}
+  back.onclick=()=>move(i-1)
+  next.onclick=()=>move(i+1)
+  play.onclick=()=>{
+   if(this.timer){this.stop();play.textContent='Play';el('.packet').getAnimations().forEach(a=>a.pause());return}
+   if(i===0||next.disabled){i=1;draw()}
+   el('.packet').getAnimations().forEach(a=>a.play())
+   this.timer=setInterval(()=>{if(document.hidden)return;if(++i===steps.length-1)this.stop();draw()},3600)
+   play.textContent='Pause'
+  }
+  draw()
+ }
+ stop(){clearInterval(this.timer);this.timer=null}
+ disconnectedCallback(){this.stop()}
+}
+customElements.define('web-journey',WebJourney)
