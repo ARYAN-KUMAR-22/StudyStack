@@ -21,6 +21,22 @@ function addOsiVisuals(item,article){
  if(item?.lesson==='72ad48b4-6421-4d56-99d9-16813c20b9ca')article.querySelector('h3')?.after(document.createElement('tcp-exchange'))
  if(item?.lesson==='53df1075-7fdd-43a8-a076-9a754d8eb3e2')article.querySelector('h3')?.after(document.createElement('socket-map'))
  if(item?.lesson==='e8f8013d-3372-4403-ada3-8f06b0d6131c')article.querySelector('h3')?.after(document.createElement('web-journey'))
+ const traceIndex={
+ "ea65acfb-1e11-48db-90f6-618bd4376bec": 0,
+ "75da429e-347b-4574-ba2d-d7c04a1721b0": 1,
+ "4f30d80c-88ad-4208-922f-2a0c8e6aa54c": 2,
+ "e9e42493-baa4-4224-94ea-460a07200fe4": 3,
+ "cdfcd865-04d4-4cd0-9a1e-b2bfb9c611d4": 4,
+ "ead8826f-69f2-412a-9b40-7d892fc69f2a": 5,
+ "9d8ff7dd-d12e-4384-aa8f-7ed41964fa64": 6,
+ "fed4ba76-b458-44b6-9d32-813fc7e1be03": 7,
+ "4b1a64a6-603d-4b1e-adf3-8c96adbeb754": 8
+}[item?.lesson]
+ if(Number.isInteger(traceIndex)){
+  const trace=document.createElement('network-trace')
+  trace.index=traceIndex
+  article.querySelector('h3')?.after(trace)
+ }
  addNetworkLab(item,article)
  if(item?.lesson!==OSI_ID)return
  const figures=[
@@ -112,6 +128,546 @@ customElements.define('osi-figure',OSIFigure)
 
 // Branch labels are fixed course data. Explanations are read as text from the lesson.
 const networkLabs = {
+ "ea65acfb-1e11-48db-90f6-618bd4376bec": [
+  "Transport security",
+  "Version confirmed?",
+  "Read negotiation",
+  "Check the evidence"
+ ],
+ "5f04a2b4-6c4c-471e-a9d1-35a9de943f4b": [
+  "Confidentiality",
+  "Content accurate?",
+  "Verify separately",
+  "Report the error"
+ ],
+ "5f32da90-2bb2-4f81-b494-500d681dc26d": [
+  "ClientHello",
+  "Validation passed?",
+  "Send request",
+  "Stop setup"
+ ],
+ "631ab7b7-e450-437f-8af6-ac3d34f96b77": [
+  "Trust anchor",
+  "Path available?",
+  "Continue checks",
+  "Inspect chain"
+ ],
+ "2681393c-0bd8-4b2d-a444-3162619c0a16": [
+  "Service identity",
+  "One label matches?",
+  "Check dates",
+  "Correct the name"
+ ],
+ "4fb7cf2b-fa13-402b-8584-c65a386437ca": [
+  "Protocol negotiation",
+  "Is h2 selected?",
+  "Use HTTP/2",
+  "Inspect selection"
+ ],
+ "f43d31c0-00f9-4c8d-a0ff-f42a43469529": [
+  "TLS records",
+  "Full message ready?",
+  "Parse message",
+  "Buffer more"
+ ],
+ "94e8055f-1d54-4b73-b48b-1611955da082": [
+  "Session resumption",
+  "Connection open?",
+  "Reuse if eligible",
+  "Establish again"
+ ],
+ "8d4639ac-a479-46f8-bcc0-e0dc9e6a3078": [
+  "TLS diagnostics",
+  "Clock correct?",
+  "Review service",
+  "Correct time"
+ ],
+ "4537a08e-0f06-4f56-8a65-78fa27631dc0": [
+  "Revision",
+  "Name covered?",
+  "Continue checks",
+  "Stop and review"
+ ],
+ "75da429e-347b-4574-ba2d-d7c04a1721b0": [
+  "Case study",
+  "Reply mapped?",
+  "Forward inside",
+  "No destination"
+ ],
+ "2e81148c-4f61-4112-8c5b-7ebbc1baeab5": [
+  "Basic NAT",
+  "Pool slot free?",
+  "Allocate address",
+  "Wait for capacity"
+ ],
+ "f3a42721-01aa-48d9-bc67-39016e3d631c": [
+  "NAPT",
+  "Port 61001?",
+  "Choose laptop A",
+  "Check other entry"
+ ],
+ "f33a259e-659c-43fd-8dd9-e55be2895026": [
+  "SNAT and DNAT",
+  "Incoming request?",
+  "Change destination",
+  "Restore source"
+ ],
+ "e49cf892-58c9-4e3c-a68b-6d7bf6b64856": [
+  "Port allocation",
+  "Demand over 7200?",
+  "Capacity exceeded",
+  "Within estimate"
+ ],
+ "78b3298a-42c8-4329-8405-6d5c1ab80dc3": [
+  "Mapping lifetime",
+  "Reply at 10:01:40?",
+  "Mapping remains",
+  "Compare deadline"
+ ],
+ "665158dc-7963-4fca-b847-a22fcf044bf1": [
+  "Carrier-grade NAT",
+  "Inside shared /10?",
+  "Check provider context",
+  "Check actual allocation"
+ ],
+ "8a61ac68-1e39-46c4-bb7e-4ba7097dbf4e": [
+  "NAT64 and DNS64",
+  "Native AAAA usable?",
+  "Use native path",
+  "Consider synthesis"
+ ],
+ "e9bef529-8aae-48a5-be50-41e2babeebb3": [
+  "NAT diagnosis",
+  "Route present?",
+  "Check delivery",
+  "Restore reachability"
+ ],
+ "72bce179-50b9-4a04-a3b7-f2ef7792c11a": [
+  "Revision",
+  "541 students fit?",
+  "Recheck count",
+  "540 fit"
+ ],
+ "4f30d80c-88ad-4208-922f-2a0c8e6aa54c": [
+  "Control plane",
+  "Matching route?",
+  "Select next hop",
+  "Check default"
+ ],
+ "dbf77e20-57dd-46cf-9681-f991764fed0e": [
+  "Static routing",
+  "Local subnet?",
+  "Direct delivery",
+  "Consult routes"
+ ],
+ "21415223-d5de-48f1-9039-1d289396a7ca": [
+  "Prefix matching",
+  "C withdrawn?",
+  "Fall back to B",
+  "Use C"
+ ],
+ "bfc94c9f-0558-48f1-a975-1f9fc96372b6": [
+  "Bellman-Ford",
+  "C advertises 7?",
+  "Choose B",
+  "Keep C"
+ ],
+ "92cd16b5-7e23-47fb-9738-f8f301eaefc4": [
+  "OSPF",
+  "B–C unavailable?",
+  "Recalculate",
+  "Keep cost 9"
+ ],
+ "784ad622-1b8b-4a8a-bf83-cf7ea1732318": [
+  "BGP",
+  "Preferred path lost?",
+  "Reconsider alternatives",
+  "Follow policy"
+ ],
+ "07c0eac2-4456-4476-8aea-847554b8ad6b": [
+  "Routing convergence",
+  "Backup preinstalled?",
+  "Switch earlier",
+  "Wait for updates"
+ ],
+ "21a8ce6e-94ba-48b9-b44f-26662d01f5a0": [
+  "ECMP",
+  "One large flow?",
+  "Inspect byte load",
+  "Compare distributions"
+ ],
+ "ff5b4e30-6c80-4d83-8c65-5b132206030f": [
+  "Aggregation",
+  "Exception present?",
+  "Use library",
+  "Follow summary"
+ ],
+ "6608231e-9387-4c5b-8479-1c921d2a3c64": [
+  "Revision",
+  "New route active?",
+  "Use D",
+  "Use C"
+ ],
+ "e9e42493-baa4-4224-94ea-460a07200fe4": [
+  "Layer 2 and Layer 3",
+  "Peer on-link?",
+  "Use peer MAC",
+  "Use gateway MAC"
+ ],
+ "0c9044e0-39b0-4188-8431-bda74bb129d0": [
+  "MAC learning",
+  "A already learned?",
+  "One output",
+  "Flood eligible ports"
+ ],
+ "4467f039-e42d-4037-85dc-daccfeaaea9d": [
+  "Full duplex",
+  "Same VLAN?",
+  "Eligible recipient",
+  "Separate domain"
+ ],
+ "9f1f2a24-d494-49b3-b1c9-69bb15247f40": [
+  "IEEE 802.1Q",
+  "VLAN carried?",
+  "Preserve membership",
+  "Check trunk policy"
+ ],
+ "1d537ba8-868c-4fbe-8cef-29d434ff0338": [
+  "Inter-VLAN routing",
+  "Return route works?",
+  "Two-way exchange",
+  "One-way symptom"
+ ],
+ "5443c96b-6c0b-4cd1-8e77-6841d92cb0d8": [
+  "Case study",
+  "Root link failed?",
+  "Recompute tree",
+  "Keep tree stable"
+ ],
+ "f0516e19-6f59-41c4-b193-4714a77422ee": [
+  "Switching delay",
+  "Output occupied?",
+  "Queue the frame",
+  "Forward when ready"
+ ],
+ "66d7990f-7666-4cb4-9431-83d90506a713": [
+  "Link aggregation",
+  "Member lost?",
+  "Reduced capacity",
+  "Full group"
+ ],
+ "abe5236d-13a7-417d-b214-9b66590f41d1": [
+  "Fault isolation",
+  "Gateway correct?",
+  "Check onward route",
+  "Fix the plan"
+ ],
+ "b8614bc1-34ee-46af-a01e-0f58ed51e11c": [
+  "Revision",
+  "VLAN 30 on trunk?",
+  "Four recipients",
+  "One recipient"
+ ],
+ "cdfcd865-04d4-4cd0-9a1e-b2bfb9c611d4": [
+  "Traffic policy",
+  "Library HTTPS?",
+  "Allow web path",
+  "Check other rules"
+ ],
+ "8403fb37-8c74-4de4-8e20-af6f6dd285ac": [
+  "Five-tuple",
+  "Client request?",
+  "Match service port",
+  "Read return tuple"
+ ],
+ "a1318675-5b2c-40b0-b2a0-97738d056102": [
+  "Stateful filtering",
+  "Valid reply state?",
+  "Use return policy",
+  "Evaluate as new"
+ ],
+ "b4e2b3ca-8b01-4d6b-ba34-a0bcc1dc23a0": [
+  "First match",
+  "Exception first?",
+  "Permit library",
+  "Deny library"
+ ],
+ "5ff85483-2095-43ab-8bab-9cfa176cefe9": [
+  "Segmentation",
+  "Approved app tier?",
+  "Check DB service",
+  "Keep isolated"
+ ],
+ "f271fcfe-26dc-4618-92cf-37530846bce1": [
+  "Case study",
+  "Crosses gateway?",
+  "Inspect gateway",
+  "Inspect endpoint"
+ ],
+ "7f965e74-9916-41d4-9705-f502a7d2a960": [
+  "Drop and reject",
+  "Same flow denied?",
+  "Trace rule owner",
+  "Keep investigating"
+ ],
+ "9d175dc8-e6e8-4620-9876-c8b1030a06a2": [
+  "Case study",
+  "HTTP decoded here?",
+  "Apply path policy",
+  "Use app controls"
+ ],
+ "553cebeb-9eb7-4917-bb04-39608b771527": [
+  "Concurrent flows",
+  "Below 6000?",
+  "Review margin",
+  "Plan capacity"
+ ],
+ "84baf8cb-998c-49cf-9154-6884d5008e31": [
+  "Revision",
+  "Student permit first?",
+  "Allow request",
+  "Deny request"
+ ],
+ "ead8826f-69f2-412a-9b40-7d892fc69f2a": [
+  "Case study",
+  "Client selected it?",
+  "Forward proxy",
+  "Publisher edge"
+ ],
+ "dd9ba4c4-d5e3-4b8d-8549-b4be87ed0c38": [
+  "HTTP CONNECT",
+  "Tunnel accepted?",
+  "Start inner TLS",
+  "Read proxy status"
+ ],
+ "60a5f4e7-5db7-4946-9d35-7afae367d85e": [
+  "Upstream selection",
+  "Only notes fail?",
+  "Trace notes API",
+  "Check shared edge"
+ ],
+ "943f3355-95f3-4c07-b7c6-9c294a1b97c2": [
+  "Shared cache",
+  "Fresh and reusable?",
+  "Serve locally",
+  "Consult origin"
+ ],
+ "c98740bd-f1b2-44dd-8343-593caec6b2ee": [
+  "VPN encapsulation",
+  "Inside the tunnel path?",
+  "Outer destination",
+  "After decapsulation"
+ ],
+ "190f42e8-b45c-42c9-8d29-aa9892a525bf": [
+  "Case study",
+  "Two site gateways?",
+  "Site-to-site",
+  "Remote access"
+ ],
+ "b1cb9b60-5ab9-4590-9d7e-47c4e6e2945e": [
+  "Case study",
+  "Matches campus /8?",
+  "Use tunnel",
+  "Use local default"
+ ],
+ "9c2eb254-5511-41f1-8ef4-8afc282fbd17": [
+  "Effective MTU",
+  "Fits in 1420 bytes?",
+  "Carry intact",
+  "Size issue"
+ ],
+ "daecd523-3221-4bdf-a04a-b4fd1a9a5c96": [
+  "Case study",
+  "Web resource only?",
+  "Consider proxy",
+  "Consider VPN"
+ ],
+ "e87bf713-a748-4d8f-9965-d171012afd3b": [
+  "Revision",
+  "Proxy still used?",
+  "Tunnel first leg",
+  "Local route"
+ ],
+ "9d8ff7dd-d12e-4384-aa8f-7ed41964fa64": [
+  "Load balancing",
+  "B eligible again?",
+  "Restore carefully",
+  "Use A and C"
+ ],
+ "61ad1e0b-27f1-452f-80cd-4c422cdb3dc3": [
+  "Layer 4 and Layer 7",
+  "Need path routing?",
+  "Use HTTP routing",
+  "Consider flow routing"
+ ],
+ "951a3dca-8d9e-4c48-b654-513d2342db74": [
+  "Cyclic scheduling",
+  "C still available?",
+  "Choose C",
+  "Skip C"
+ ],
+ "69c9d413-5cd1-414d-b9c5-7bb5ac2b8792": [
+  "Weighted round robin",
+  "C removed?",
+  "Recompute shares",
+  "Keep six units"
+ ],
+ "95e12d07-f172-41f7-b336-3721b856423c": [
+  "Least connections",
+  "Count alone reliable?",
+  "Prefer B",
+  "Check saturation"
+ ],
+ "1b83f020-b0f9-4db3-9cd5-1de1345fe78e": [
+  "Affinity",
+  "Saved centrally?",
+  "Resume on B",
+  "Local state at risk"
+ ],
+ "a0568b1d-141a-4592-978f-7a687065cfa1": [
+  "Health thresholds",
+  "Third failure seen?",
+  "Withdraw target",
+  "Continue sampling"
+ ],
+ "48cf8efa-29c5-4d38-88e7-6a38aa487796": [
+  "Connection draining",
+  "Finishes within 60 s?",
+  "Complete normally",
+  "Plan reconnection"
+ ],
+ "881dc9d0-ae77-4894-a8b7-d62658c70173": [
+  "Failure reserve",
+  "Two targets down?",
+  "Capacity shortfall",
+  "One failure fits"
+ ],
+ "c4d84798-965e-4d4d-bc9a-e32182984a39": [
+  "Revision",
+  "Enough capacity?",
+  "Recheck sum",
+  "Short by 100"
+ ],
+ "fed4ba76-b458-44b6-9d32-813fc7e1be03": [
+  "One-way latency",
+  "Queue empty?",
+  "Save 4 ms",
+  "Include waiting"
+ ],
+ "a40a5925-5c69-4c55-ad89-2bf7801707f2": [
+  "Propagation",
+  "Path halved?",
+  "About 6 ms",
+  "About 12 ms"
+ ],
+ "e180d66e-081b-4a23-ac85-c72138d0422e": [
+  "Serialization",
+  "Rate now 100 Mbps?",
+  "Take 0",
+  "Keep 1"
+ ],
+ "06e2126c-04d6-49a7-a3cb-96307d64f91f": [
+  "Queueing delay",
+  "Backlog doubles?",
+  "Wait 200 ms",
+  "Wait 100 ms"
+ ],
+ "d8283683-42d8-41a3-8859-5fdcecf86b31": [
+  "RTT and asymmetry",
+  "Paths symmetric?",
+  "Estimate cautiously",
+  "Keep separate"
+ ],
+ "fe5cfcfc-7fc5-4fed-bf1c-7ffbfacfe890": [
+  "Store and forward",
+  "Four packets sent?",
+  "Finish at 12 ms",
+  "Single packet"
+ ],
+ "19d3f68f-e4e9-4fc5-ab09-f3001555e4ac": [
+  "Case study",
+  "Inspect p99?",
+  "Report 600 ms",
+  "Inspect p95"
+ ],
+ "96a949e2-5f98-43a2-99ac-b67bba44269a": [
+  "Application timing",
+  "Warm connection?",
+  "About 65 ms",
+  "About 160 ms"
+ ],
+ "6a6d751b-9cf2-4d24-ae6c-2d010e6b1b3d": [
+  "Latency isolation",
+  "Server time grew?",
+  "Inspect application",
+  "Compare other stages"
+ ],
+ "7829bae5-f200-48d5-98a8-d808c5b6c407": [
+  "Revision",
+  "Queue eliminated?",
+  "Save 5 ms",
+  "Rate change only"
+ ],
+ "4b1a64a6-603d-4b1e-adf3-8c96adbeb754": [
+  "Case study",
+  "Counting file data?",
+  "Use goodput",
+  "Use link traffic"
+ ],
+ "9e56006e-a2f7-4b15-a192-e892227de540": [
+  "Bits and bytes",
+  "Size actually MiB?",
+  "About 126 seconds",
+  "Exactly 120 seconds"
+ ],
+ "7897f0f1-5507-46e6-862a-26955b9b13af": [
+  "Bottleneck capacity",
+  "Uplink now 500?",
+  "Server path binds",
+  "Uplink binds"
+ ],
+ "9f45a185-5596-48d1-80f4-c17859e7f66c": [
+  "Fair sharing",
+  "Four downloads left?",
+  "25 Mbps each",
+  "20 Mbps each"
+ ],
+ "6347c16b-e1cb-41da-824e-722a032ac604": [
+  "Protocol efficiency",
+  "Payload only 460 B?",
+  "69 Mbps useful",
+  "73 Mbps useful"
+ ],
+ "c5f8aae6-400c-420e-8633-ee540ccf8c7f": [
+  "Case study",
+  "One MB available?",
+  "Window can fit",
+  "Window may bind"
+ ],
+ "30a501c8-d773-4e3f-b3d0-bc832674166b": [
+  "TCP windows",
+  "Receiver now 100 kB?",
+  "Receiver binds",
+  "Congestion binds"
+ ],
+ "63b92925-8a76-40eb-9f49-5fda2d2f1eac": [
+  "Case study",
+  "Equal time instead?",
+  "Mean is 50 Mbps",
+  "Mean is 32 Mbps"
+ ],
+ "3859bb84-c17a-48c6-a1c2-bba1bd9c3059": [
+  "Demand and headroom",
+  "150 Mbps available?",
+  "Within target",
+  "Check smaller link"
+ ],
+ "f073e804-18ff-469f-9c2d-c9ec8c35e5b0": [
+  "Revision",
+  "Path now binding?",
+  "90 Mbps useful",
+  "Recheck minimum"
+ ],
  "e8f8013d-3372-4403-ada3-8f06b0d6131c": [
   "Two lesson URLs",
   "Same origin?",
@@ -1138,3 +1694,157 @@ class WebJourney extends HTMLElement {
  disconnectedCallback(){this.stop()}
 }
 customElements.define('web-journey',WebJourney)
+
+const networkWalkthroughs = [
+ [
+  "Browser",
+  "Portal",
+  "Browser",
+  "Offer versions",
+  "The browser sends a ClientHello listing supported TLS versions.",
+  "Select TLS 1.3",
+  "The portal selects a shared version and sends its handshake messages.",
+  "Verify identity",
+  "The browser checks the certificate and handshake before sending the ordinary HTTPS request."
+ ],
+ [
+  "Laptop",
+  "NAT",
+  "Server",
+  "10.0.0.8",
+  "The laptop sends a packet for 203.0.113.20 using its private source address.",
+  "198.51.100.7",
+  "The gateway records the mapping and replaces the source.",
+  "203.0.113.20",
+  "The server sees the translated source and addresses its reply to 198.51.100.7."
+ ],
+ [
+  "Host",
+  "Router A",
+  "Router B",
+  "Destination 10.8.4.5",
+  "The host passes its off-link packet to A.",
+  "Match 10.8.0.0/16",
+  "A checks installed prefixes. The /16 wins over the default.",
+  "Next hop B",
+  "A forwards a new frame to B. The packet still targets 10.8.4.5."
+ ],
+ [
+  "Laptop",
+  "Switch",
+  "Gateway",
+  "Remote portal",
+  "The laptop chooses the gateway MAC for a destination outside its /24.",
+  "MAC lookup",
+  "The switch looks up the gateway MAC within this VLAN and selects its port.",
+  "IP lookup",
+  "The gateway reads the destination IP and selects the next network."
+ ],
+ [
+  "Student",
+  "Firewall",
+  "Library",
+  "TCP destination 443",
+  "A student opens the approved library service.",
+  "Policy match",
+  "The firewall checks the source zone, library address and TCP port together.",
+  "Forward",
+  "The permitted request reaches the library. The service still checks user permissions."
+ ],
+ [
+  "Browser",
+  "Proxy",
+  "Journal",
+  "Library request",
+  "The browser asks the configured university proxy for access.",
+  "Forward proxy",
+  "The proxy checks policy and opens an upstream connection.",
+  "Publisher edge",
+  "The journal’s reverse proxy selects an origin to handle the request."
+ ],
+ [
+  "Request",
+  "Balancer",
+  "Server C",
+  "Pool A, B, C",
+  "A handled the last request. B has failed its readiness check.",
+  "Skip B",
+  "The scheduler removes B from rotation and chooses the next healthy server.",
+  "C receives work",
+  "The next turn goes back to A while B stays unavailable."
+ ],
+ [
+  "Process",
+  "Queue",
+  "Arrival",
+  "1 ms elapsed",
+  "The router processes the arriving packet for 1 ms.",
+  "5 ms elapsed",
+  "Waiting behind earlier packets adds 4 ms.",
+  "15 ms elapsed",
+  "Serialization adds 2 ms and propagation adds 8 ms until the last bit arrives."
+ ],
+ [
+  "Capacity",
+  "Traffic",
+  "Payload",
+  "100 Mbps",
+  "The nominal link can carry 100 million bits each second.",
+  "80 Mbps",
+  "During one second the measured traffic consumes 80 percent of capacity.",
+  "72 Mbps",
+  "After excluding overhead and retransmissions, 9 MB of new file data arrived."
+ ]
+]
+class NetworkTrace extends HTMLElement {
+ connectedCallback(){
+  const d=networkWalkthroughs[this.index]
+  if(!d)return
+  const root=this.shadowRoot||this.attachShadow({mode:'open'})
+  root.innerHTML=`<style>
+   :host{display:block;border:1px solid var(--line);border-radius:18px;margin:16px 0;background:var(--paper);color:var(--ink);overflow:hidden;font:15px/1.5 system-ui}
+   header,footer{display:flex;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap}
+   header{justify-content:space-between;font-size:12px;letter-spacing:1px;font-weight:700;color:var(--green)}
+   svg{width:100%;display:block;max-width:500px;margin:auto}
+   text{text-anchor:middle;font-weight:600;fill:var(--ink);font-size:13px}
+   rect{stroke:var(--line);fill:var(--paper)} .active rect{stroke:var(--green);stroke-width:2;fill:var(--soft)}
+   circle{fill:var(--green);transition:transform .65s ease-in-out}
+   @media(prefers-reduced-motion:reduce){circle{transition:none}}
+   section{padding:6px 16px;min-height:5em}strong{display:block;color:var(--green)}
+   button{background:var(--paper);border:1px solid var(--line);border-radius:10px;color:inherit;cursor:pointer;font:600 13px system-ui;min-height:40px;padding:8px 12px}
+   button:last-child{background:var(--green);color:var(--paper);margin-left:auto}button:disabled{opacity:.45;cursor:default}
+  </style><header>VISUAL WALKTHROUGH <span></span></header>
+  <svg viewBox="0 0 360 86" role="img" aria-label="${d.slice(0,3).join(' then ')}">
+   <path d="M60 64H300" stroke="var(--line)" stroke-width="3"/>
+   ${d.slice(0,3).map((t,i)=>`<g transform="translate(${60+120*i} 28)"><rect x="-52" y="-18" width="104" height="36" rx="11"/><text y="5">${t}</text></g>`).join('')}
+   <circle cx="60" cy="64" r="7"/>
+  </svg>
+  <section aria-live="polite"><strong></strong><div></div></section>
+  <footer><button type="button">Back</button><button type="button">Next</button><button type="button">Play</button></footer>`
+  const [back,next,play]=root.querySelectorAll('button')
+  let step=0
+  const show=i=>{
+   step=i
+   if(i===2)this.stop()
+   root.querySelector('span').textContent=(i+1)+' / 3'
+   root.querySelectorAll('g').forEach((g,j)=>g.classList.toggle('active',j===i))
+   root.querySelector('circle').style.transform='translateX('+120*i+'px)'
+   root.querySelector('strong').textContent=d[3+2*i]
+   root.querySelector('div').textContent=d[4+2*i]
+   back.disabled=i===0
+   next.disabled=i===2
+   play.textContent=this.timer?'Pause':i===2?'Replay':'Play'
+  }
+  back.onclick=()=>{this.stop();show(step-1)}
+  next.onclick=()=>{this.stop();show(step+1)}
+  play.onclick=()=>{
+   if(this.timer)this.stop()
+   else this.timer=setInterval(()=>{if(!document.hidden)show(step+1)},4200)
+   show(step===2?0:step)
+  }
+  show(0)
+ }
+ stop(){clearInterval(this.timer);this.timer=null}
+ disconnectedCallback(){this.stop()}
+}
+customElements.define('network-trace',NetworkTrace)
