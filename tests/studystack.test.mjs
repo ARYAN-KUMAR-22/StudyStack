@@ -58,3 +58,36 @@ test('real frontend scripts load together, keep guest data and render untrusted 
  assert.match(els.section.innerHTML,/Stored/)
  assert(storage.has('ss3-data-demo'))
 })
+
+test('lesson navigation follows the selected ID, including filtered and cached readings',async()=>{
+ const els={}
+ function element(key){return els[key]??={value:'',classList:{remove(){},toggle(){}},querySelectorAll:()=>[],querySelector:element,after(){},append(){}}}
+ const location={hash:'',pathname:'/',search:''}
+ const history={state:null,pushState(s,t,h){this.state=s;location.hash=h.startsWith('#')?h:''},replaceState(s){this.state=s}}
+ const lessons=['First','Second','Third'].map((title,i)=>({title,id:'id-'+i,subject:'Network',topic:'IP',unit:'Unit',chapter:'Chapter',concepts:[],theory:'Body '+i}))
+ const ctx=vm.createContext({lessons,subjects:[],history,location,save(){},addOsiVisuals(){},
+  document:{body:element('body'),querySelector:element,createElement:element,addEventListener(){}},
+  window:{history,location,addEventListener(){},scrollTo(){}}})
+ for(const name of ['courses','app','notebook'])vm.runInContext(await readFile(new URL('../frontend/'+name+'.js',import.meta.url),'utf8'),ctx)
+ const run=code=>vm.runInContext(code,ctx)
+ run("user={id:'demo'};go(5);showGroup(5,0)")
+ const buttons=[...els.section.innerHTML.matchAll(/data-lesson="([^"]+)" onclick="([^"]+)"/g)]
+ assert.equal(buttons.length,3)
+ for(const i of [2,0,1]){
+  run('(function(){'+buttons[i][2]+'}).call({dataset:{lesson:'+JSON.stringify(buttons[i][1])+'}})')
+  assert.ok(els.section.innerHTML.includes('<h2>'+lessons[i].title+'</h2>'))
+  assert.ok(els.section.innerHTML.includes(lessons[i].theory))
+  assert.equal(location.hash,'#lesson/id-'+i)
+ }
+ run("items[0].title='Stale';items[0].body='Old';items[0].star=true;read(0)")
+ assert.match(els.section.innerHTML,/<h2>Third<\/h2>/)
+ assert.match(els.section.innerHTML,/Body 2/)
+ run("lessons.reverse();restorePage()")
+ assert.match(els.section.innerHTML,/Body 2/)
+ assert.equal(run('items[0].star'),true)
+ run("returnToList();q.value='Second';q.oninput()")
+ assert.match(els.section.innerHTML,/data-lesson="id-1"/)
+ run("openLesson('id-1');returnToList()")
+ assert.match(els.section.innerHTML,/Search results/)
+ assert.equal(run('items.length'),3)
+})

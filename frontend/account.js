@@ -9,7 +9,7 @@ async function enter(){
  const data=await request('workspace')
  session=true
  ;({revision,lessons,subjects,items,user}=data)
-  dirty=false;change=0;gate.hidden=true;main.hidden=nav.hidden=false;sidebar();go(12);statusText('Connected')
+  dirty=false;change=0;gate.hidden=true;main.hidden=nav.hidden=false;sidebar();restorePage();statusText('Connected')
 }
 function statusText(t){let el=$('#sync');if(el){el.textContent=t;el.title=t}if($('.status'))$('.status').textContent=t}
 function save(){
@@ -34,7 +34,7 @@ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.return
 async function logout(){
  if(!await flush())return
  if(session)try{await request('logout','POST',{})}catch(e){return info('Log out failed',e.message)}
- session=false;subjects=[];lessons=[];auth()
+ leaveReader();history.replaceState(null,'');session=false;subjects=[];lessons=[];auth()
 }
 function persist(){if(user.id!=='demo'){save();return}try{localStorage.setItem('ss3-demo',JSON.stringify(user))}catch{info('Guest','Profile could not be saved.')}}
 function auth(reg=false){
@@ -54,5 +54,5 @@ try{
 finally{gate.querySelectorAll('button').forEach(b=>b.disabled=false)}}}
 function demo(){if(user)return;let p={id:'demo',name:'Guest'};try{p=JSON.parse(localStorage.getItem('ss3-demo')||'null')||p}catch{}try{const data=JSON.parse(localStorage.getItem('ss-guest-courses'));if(data){lessons=data.lessons;subjects=data.subjects}}catch{}
  start(p);statusText('Guest')}
-function start(p){user=p;key='ss3-data-'+p.id;items=[];try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch{}gate.hidden=true;main.hidden=nav.hidden=false;sidebar();go(12)}
+function start(p){user=p;key='ss3-data-'+p.id;items=[];try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch{}gate.hidden=true;main.hidden=nav.hidden=false;sidebar();restorePage()}
 enter().catch(err=>{auth();if(err.status!==401)info('Unable to restore your session',err.message)})

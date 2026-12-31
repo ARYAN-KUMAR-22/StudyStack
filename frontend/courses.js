@@ -12,6 +12,7 @@ function browse(kind){
 }
 function showGroup(kind,n){
   const label=(kind===5?subjectNames():[...new Set(lessons.flatMap(l=>l.concepts))])[n]
+  activeGroup=n
   const rows=lessons.filter(l=>kind===5?l.subject===label:l.concepts.includes(label))
   v.innerHTML=btn('← '+names[kind],'go('+kind+')')+head(esc(label))+lessonList(rows)
 }
@@ -21,7 +22,7 @@ function lessonList(rows){
   return [...groups].map(([group,ls])=>'<article class=group><small>'+esc(group)+'</small>'+ls.map(l=>{
     const j=lessons.indexOf(l)
     const completed=items.some(x=>x.lesson===l.id&&x.done)
-    return '<div class="between stat">'+btn((completed?'✓ ':'')+esc(l.topic)+' · '+esc(l.title),'study('+j+')')+(l.personal?btn('Edit','draft('+j+')','outline'):'')+'</div>'
+    return '<div class="between stat">'+'<button type="button" class="link" data-lesson="'+esc(l.id)+'" onclick="openLesson(this.dataset.lesson)">'+(completed?'✓ ':'')+esc(l.topic)+' · '+esc(l.title)+'</button>'+(l.personal?btn('Edit','draft('+j+')','outline'):'')+'</div>'
   }).join('')+'</article>').join('')
 }
 function manager(){

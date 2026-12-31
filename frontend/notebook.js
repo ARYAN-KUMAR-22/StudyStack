@@ -1,9 +1,15 @@
 function mark(i,b){items[i].star=!items[i].star;b.textContent=items[i].star?'Bookmarked ✓':'Bookmark';save()}
 const bar=i=>'<div class="flex wrap">'+btn(items[i].star?'Bookmarked ✓':'Bookmark','mark('+i+',this)')+(items[i].note?btn('Move to trash','toggleTrash('+i+')'):btn(items[i].done?'Completed ✓':'Mark complete','complete('+i+',this)'))+btn('Export .md','download('+i+')')+'</div>'
 function read(i=-1){let d=items[i],n=items.findIndex(x=>x.note&&!x.trashed&&x.parent===i)
-v.innerHTML='<div class="between wrap">'+btn('← '+names[current],'go(current)')+btn('Focus mode','focusMode(this)','outline')+'</div><br><div class=split><article class=reader>'+'<small>'+esc(d.tag||'My library')+'</small><h2>'+esc(d.title)+'</h2>'+bar(i)+markdown(d.body)+'</article><article class=edit></article></div>';addOsiVisuals(d,$(".reader"));editor(n,i);window.scrollTo(0,0)}
+const lesson=prepareReading(d)
+const peers=lesson?lessons.filter(l=>l.subject===lesson.subject&&l.unit===lesson.unit&&l.chapter===lesson.chapter):[]
+const pos=peers.indexOf(lesson)
+const jump=(label,l)=>l?'<button type="button" class="link" data-lesson="'+esc(l.id)+'" onclick="openLesson(this.dataset.lesson)">'+label+'</button>':''
+const controls=lesson?'<div class="flex wrap">'+jump('← Previous',peers[pos-1])+'<small>Lesson '+(pos+1)+' of '+peers.length+'</small>'+jump('Next →',peers[pos+1])+'</div>':''
+const back=lesson?btn('← Back to list','returnToList()'):btn('← '+names[current],'go(current)')
+v.innerHTML='<div class="between wrap">'+back+controls+btn('Focus mode','focusMode(this)','outline')+'</div><br><div class=split><article class=reader>'+'<small>'+esc(lesson?lesson.subject+' · '+lesson.chapter:d.tag||'My library')+'</small><h2>'+esc(d.title)+'</h2>'+bar(i)+markdown(d.body)+'</article><article class=edit></article></div>';addOsiVisuals(d,$(".reader"));editor(n,i);window.scrollTo(0,0)}
 function focusMode(b){b.textContent=document.body.classList.toggle('focus')?'Exit focus':'Focus mode'}
-function edit(i=-1){current=2;nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id==='n2'));q.value='';v.innerHTML=head('My notes',btn('All notes','go(2)'))+'<article class=edit></article>';editor(i,items[i]?.parent)}
+function edit(i=-1){leaveReader();current=2;nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id==='n2'));q.value='';v.innerHTML=head('My notes',btn('All notes','go(2)'))+'<article class=edit></article>';editor(i,items[i]?.parent)}
 function editor(i,parent){let d=items[i]||{note:true,parent,title:items[parent]?.title||(parent===-1?'Preview notes':''),body:'',tag:''},el=$('.edit')
 el.innerHTML='<small>Personal notebook</small><br><input aria-label="Note title" class=title placeholder="Note title" value="'+esc(d.title)+'"><input aria-label="Tags" placeholder="Add tags, separated by commas" value="'+esc(d.tag)+'"><div class="tools flex wrap">'+['Bold','H2','List','Code',...($('.reader')?['Quote']:[])].map(s=>'<button>'+s+'</button>').join('')+'</div><textarea aria-label="Note body" placeholder="Write in Markdown…"></textarea><div class=status>'+(user.id==='demo'?'Saved locally when you type.':'Changes sync automatically.')+'</div><div id=actions></div>'
 let [title,tag]=el.querySelectorAll('input'),area=$('textarea');area.value=d.body

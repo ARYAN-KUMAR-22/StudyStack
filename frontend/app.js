@@ -6,8 +6,52 @@ paths.push('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M3 21v-5h6v-6h6
 
 const logo='<div class=logo>'+icon(8)+'StudyStack</div>',gate=$('#gate'),main=$('main')
 let user=null,items=[],key='',current=12
-function study(j){let d=lessons[j],i=items.findIndex(x=>!x.note&&x.lesson===d.id);if(i<0)i=items.push({lesson:d.id,note:false,title:d.title,tag:d.subject,body:d.theory,time:Date.now()})-1
- Object.assign(items[i],{title:d.title,body:d.theory});save();read(i)}
+let activeGroup=null
+function leaveReader(){
+ if(window.location?.hash.startsWith('#lesson/'))history.pushState(null,'',location.pathname+location.search)
+ document.title='StudyStack · Computer Science'
+}
+function openLesson(id){
+ const lesson=lessons.find(l=>l.id===id)
+ if(!lesson){go(6);info('Lesson unavailable','Choose an available lesson from this account.');return}
+ let i=items.findIndex(x=>!x.note&&x.lesson===id)
+ if(i<0)i=items.push({lesson:id,note:false,time:Date.now()})-1
+ read(i)
+}
+function prepareReading(d){
+ const lesson=d.lesson&&lessons.find(l=>l.id===d.lesson)
+ if(!lesson){leaveReader();return null}
+ const hash='#lesson/'+encodeURIComponent(lesson.id)
+ if(location.hash!==hash){
+  const origin=location.hash.startsWith('#lesson/')?history.state?.origin:
+   {page:current,group:activeGroup,query:q.value,scroll:window.scrollY}
+  if(!location.hash.startsWith('#lesson/'))history.replaceState({origin},'')
+  history.pushState({origin},'',hash)
+ }
+ if(d.title!==lesson.title||d.body!==lesson.theory||d.tag!==lesson.subject){
+  Object.assign(d,{title:lesson.title,body:lesson.theory,tag:lesson.subject})
+  save()
+ }
+ document.title=lesson.title+' · StudyStack'
+ return lesson
+}
+function returnToList(origin=history.state?.origin){
+ go(origin?.page??6)
+ if(origin?.query){q.value=origin.query;q.oninput()}
+ else if(Number.isInteger(origin?.group)&&[5,7].includes(current))showGroup(current,origin.group)
+ window.scrollTo(0,origin?.scroll||0)
+}
+function restorePage(){
+ if(!user)return
+ if(window.location?.hash.startsWith('#lesson/')){
+  current=6
+  let id
+  try{id=decodeURIComponent(location.hash.slice(8))}catch{}
+  openLesson(id)
+ }else if(window.history?.state?.origin)returnToList()
+ else go(12)
+}
+window.addEventListener('popstate',restorePage)
 function complete(i,b){items[i].done=!items[i].done;b.textContent=items[i].done?'Completed ✓':'Mark complete';save()}
 function sidebar(){
 nav.innerHTML=logo+[12,0,1,2,3,9,10,11,4,8,13].map(i=>({12:'<small>Learn</small>',1:'<small>Personal</small>',9:'<small>Study tools</small>',4:'<small>Workspace</small>'}[i]||'')+'<button id=n'+i+' title="'+names[i]+'" onclick="go('+i+')">'+icon(({9:13,10:14,11:12,12:15,13:17})[i]??i)+'<span>'+names[i]+'</span></button>').join('')+'<button title="Log out" onclick="logout()">'+icon(18)+'<span>Log out</span></button><div title="Profile" class="flex user" onclick="go(13)"><div class=avatar>'+esc(user.name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase())+'</div><div><b>'+esc(user.name)+'</b><p>'+(user.id==='demo'?'Guest':'Student')+'</p></div></div>'}
@@ -37,7 +81,7 @@ function empty(i,t,p,b=''){return '<div class=blank>'+badge(i)+'<div><b>'+t+'</b
 function cards(list){return '<div class=grid>'+list.map(d=>'<button class=card onclick="'+(d.note?'edit':'read')+'('+items.indexOf(d)+')"><div class=between>'+badge(d.note?2:6)+icon(d.star?3:11)+'</div><h3>'+esc(d.title||'Untitled')+'</h3><p>'+esc((d.tag||d.body||'Empty').slice(0,68))+'</p></button>').join('')+'</div>'}
 const preview=btn('Browse subjects '+icon(11),'go(5)','primary'),imp=btn('Import file','pick(0)','outline')
 function go(i=0){
-current=i;q.value='';document.body.classList.remove('focus');nav.classList.remove('open');nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id==='n'+(i>=5&&i<=7?0:i)))
+leaveReader();activeGroup=null;current=i;q.value='';document.body.classList.remove('focus');nav.classList.remove('open');nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id==='n'+(i>=5&&i<=7?0:i)))
 let notes=items.filter(d=>d.note&&!d.trashed).sort((a,b)=>b.time-a.time),ls=items.filter(d=>!d.trashed&&(i===1?!d.note:i===2?d.note:d.star))
 let s='<h1>'+names[i]+'</h1><br>'
 if(i===12)s='<div class="between wrap"><div><small>Student dashboard</small><h1 class=welcome>Welcome, '+esc(user.name.split(/\s+/)[0])+'</h1></div>'+btn('My notes '+icon(11),'go(2)','outline')+'</div><br><div class=dash><div class=hero>'+$('#illustration').innerHTML+'<small>Computer science</small><h2>Study by subject</h2><p>Browse subjects, lessons and concepts in the Knowledge Hub.</p>'+btn('Open Knowledge Hub '+icon(11),'go(0)','primary')+'</div>'+stats()+'</div>'+head('Quick access')+'<div class="grid quick">'+[1,2,3].map((j,k)=>btn(badge(j)+'<h3>'+names[j]+'</h3><p>'+['Read your own study files','Capture ideas and code','Revisit saved material'][k]+'</p>','go('+j+')','card')).join('')+'</div>'+head('Recent notes',btn('View all '+icon(11),'go(2)'))+(notes.length?cards(notes.slice(0,3)):empty(2,'Your notebook is ready','Take notes independently or alongside a lesson.',btn('＋ New note','edit()','outline')))
@@ -55,6 +99,7 @@ else s+=empty([13,14,12][i-9],['Nothing to revise','No questions yet','No study 
 v.innerHTML=s;if(i===8)bindManager();window.scrollTo(0,0)}
 function practice(n){let rows=items.filter(x=>x.note&&!x.trashed),d=rows[n];return '<article><small>Recall · '+(n+1)+' / '+rows.length+'</small>'+head(esc(d.title||'Untitled'))+'<details><summary>Show answer</summary><div class=editor-preview>'+esc(d.body)+'</div></details><br>'+btn('Next card','v.innerHTML=practice('+((n+1)%rows.length)+')','primary')+'</article>'}
 q.oninput=()=>{
+ leaveReader()
  let s=q.value.trim().toLowerCase()
  if(!s)return go(current)
  let results=items.filter(d=>!d.trashed&&[d.title,d.body,d.tag].join(' ').toLowerCase().includes(s))
